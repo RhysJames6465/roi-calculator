@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-graphite-950: #08090b;
+  --color-graphite-900: #0c0e12;
+  --color-graphite-850: #101319;
+  --color-graphite-800: #161a22;
+  --color-graphite-700: #1e232d;
+  --color-graphite-600: #2a3140;
+  --color-graphite-500: #3a4356;
+  --color-graphite-400: #5a6478;
+  --color-graphite-300: #838ea3;
+  --color-graphite-200: #b4bccb;
+  --color-graphite-100: #dde1e9;
+
+  --color-signal-blue: #4c8dff;
+  --color-signal-blue-dim: #2c5aad;
+  --color-signal-cyan: #5fd4d0;
+  --color-signal-amber: #e0a95c;
+  --color-signal-green: #5fbf8f;
+
+  --animate-rise: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse 900px 600px at 12% -10%, rgba(76, 141, 255, 0.16), transparent 60%),
+    radial-gradient(ellipse 700px 500px at 100% 0%, rgba(95, 212, 208, 0.09), transparent 55%),
+    var(--color-graphite-950);
+  color: var(--color-graphite-100);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(76, 141, 255, 0.35);
+  color: #fff;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-graphite-600) transparent;
+}
+
+.glass-card {
+  position: relative;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012) 55%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.07) inset,
+    0 -18px 40px -28px rgba(76, 141, 255, 0.12) inset,
+    0 24px 60px -30px rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+/* Top edge-light: a brighter hairline along the upper border so cards catch light. */
+.glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.22),
+    rgba(255, 255, 255, 0.04) 30%,
+    transparent 65%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.glass-hover {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.glass-hover:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.09) inset,
+    0 -18px 40px -28px rgba(76, 141, 255, 0.18) inset,
+    0 32px 70px -32px rgba(0, 0, 0, 0.9);
+}
+
+/* Recessed track for segmented controls. */
+.segment-track {
+  background: rgba(8, 9, 11, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.6) inset;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid rgba(76, 141, 255, 0.6);
+  outline-offset: 2px;
+}
+
+@keyframes success-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(95, 191, 143, 0.35); }
+  100% { box-shadow: 0 0 0 14px rgba(95, 191, 143, 0); }
+}
+.success-glow {
+  animation: success-pulse 1.4s cubic-bezier(0.16, 1, 0.3, 1) 2;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.field-input {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-graphite-600);
+  background: rgba(12, 14, 18, 0.6);
+  padding: 0.625rem 0.75rem;
+  color: var(--color-graphite-100);
+  outline: none;
+}
+.field-input:focus {
+  border-color: rgba(76, 141, 255, 0.7);
+  box-shadow: 0 0 0 1px rgba(76, 141, 255, 0.4);
+}
+.field-input option {
+  background: var(--color-graphite-850);
+}
